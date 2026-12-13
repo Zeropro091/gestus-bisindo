@@ -1,0 +1,610 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gestus.resmanwidya.id/schema/annotation-v1.0.json",
+  "title": "GESTUS BISINDO Annotation v1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset",
+    "language",
+    "region",
+    "gloss",
+    "signer_id",
+    "video_id",
+    "fps",
+    "n_frames",
+    "hand_configuration",
+    "spatial_position",
+    "movement",
+    "non_manual_features",
+    "temporal",
+    "validation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "dataset": {
+      "const": "GESTUS_V1"
+    },
+    "language": {
+      "const": "BISINDO"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "Denpasar",
+        "Badung",
+        "Bali",
+        "Banten",
+        "unknown"
+      ]
+    },
+    "gloss": {
+      "type": "string",
+      "enum": [
+        "HALO",
+        "TERIMA_KASIH",
+        "MAAF",
+        "TOLONG",
+        "YA",
+        "TIDAK",
+        "SAYA",
+        "KAMU",
+        "MAKAN",
+        "MINUM",
+        "AIR",
+        "NAMA",
+        "TEMAN",
+        "BELAJAR",
+        "SEKOLAH"
+      ]
+    },
+    "signer_id": {
+      "type": "string",
+      "pattern": "^S[0-9]{2}$"
+    },
+    "video_id": {
+      "type": "string",
+      "pattern": "^GESTUS_S[0-9]{2}_[A-Z_]+_r[0-9]{2}(_[a-z]+)?$"
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 24,
+      "maximum": 60
+    },
+    "n_frames": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "context": {
+      "type": "string",
+      "enum": [
+        "isolated",
+        "elicited_response",
+        "narrative"
+      ]
+    },
+    "register": {
+      "type": "string",
+      "enum": [
+        "peer",
+        "school",
+        "formal"
+      ]
+    },
+    "variant": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hand_configuration": {
+      "type": "object",
+      "required": [
+        "hand_count",
+        "dominant_hand",
+        "handshape",
+        "palm_orientation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hand_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 2
+        },
+        "dominant_hand": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "both",
+            "unknown"
+          ]
+        },
+        "handshape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "OPEN_5",
+            "FLAT_B",
+            "FIST_A",
+            "INDEX_1",
+            "TWO_H",
+            "CUP_C",
+            "PINCH",
+            "CROSS_2",
+            "UNKNOWN",
+            null
+          ]
+        },
+        "handshape_non_dominant": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "OPEN_5",
+            "FLAT_B",
+            "FIST_A",
+            "INDEX_1",
+            "TWO_H",
+            "CUP_C",
+            "PINCH",
+            "CROSS_2",
+            "UNKNOWN",
+            "NONE",
+            null
+          ]
+        },
+        "finger_configuration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "thumb_position": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "EXTENDED",
+            "ADDUCTED",
+            "FLEXED",
+            "OPPOSED",
+            null
+          ]
+        },
+        "palm_orientation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "TOWARD_CAMERA",
+            "AWAY_FROM_CAMERA",
+            "TOWARD_SIGNER",
+            "TOWARD_LEFT",
+            "TOWARD_RIGHT",
+            "UP",
+            "DOWN",
+            "DIAGONAL_UP_LEFT",
+            "DIAGONAL_UP_RIGHT",
+            "DIAGONAL_DOWN_LEFT",
+            "DIAGONAL_DOWN_RIGHT",
+            null
+          ]
+        },
+        "wrist_orientation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "NEUTRAL",
+            "FLEXED",
+            "EXTENDED",
+            "ULNAR_DEVIATED",
+            "RADIAL_DEVIATED",
+            "PRONATED",
+            "SUPINATED",
+            null
+          ]
+        },
+        "finger_state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "EXTENDED",
+            "BENT",
+            "CLOSED",
+            "SPREAD",
+            "MIXED",
+            null
+          ]
+        }
+      }
+    },
+    "spatial_position": {
+      "type": "object",
+      "required": [
+        "initial_location",
+        "final_location"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "initial_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Z0_CHIN",
+            "Z1_MOUTH",
+            "Z2_NOSE",
+            "Z3_CHEEK",
+            "Z4_EYE",
+            "Z5_FOREHEAD",
+            "Z6_NECK",
+            "Z7_SHOULDER",
+            "Z8_CHEST_UPPER",
+            "Z9_TORSO",
+            "Z10_NEUTRAL_SPACE",
+            null
+          ]
+        },
+        "final_location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Z0_CHIN",
+            "Z1_MOUTH",
+            "Z2_NOSE",
+            "Z3_CHEEK",
+            "Z4_EYE",
+            "Z5_FOREHEAD",
+            "Z6_NECK",
+            "Z7_SHOULDER",
+            "Z8_CHEST_UPPER",
+            "Z9_TORSO",
+            "Z10_NEUTRAL_SPACE",
+            null
+          ]
+        },
+        "body_relation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "CONTACT",
+            "NEAR",
+            "DISTANT",
+            null
+          ]
+        },
+        "lateral_offset_norm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "depth_relative": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "IN_FRONT",
+            "AT_BODY_PLANE",
+            "BEHIND",
+            null
+          ]
+        }
+      }
+    },
+    "movement": {
+      "type": "object",
+      "required": [
+        "direction",
+        "trajectory",
+        "duration_ms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "UP",
+            "DOWN",
+            "FORWARD",
+            "BACKWARD",
+            "LEFT",
+            "RIGHT",
+            "CIRCULAR_CW",
+            "CIRCULAR_CCW",
+            "STATIONARY",
+            "COMPOUND",
+            null
+          ]
+        },
+        "trajectory": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "LINEAR",
+            "ARC",
+            "CIRCLE",
+            "OSCILLATION",
+            "CONTACT_RELEASE",
+            "NONE",
+            null
+          ]
+        },
+        "wrist_rotation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finger_movement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "repetitions": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "duration_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "amplitude_norm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "two_handed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "hand_coordination": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "SINGLE",
+            "SIMULTANEOUS_SYMMETRIC",
+            "SIMULTANEOUS_ASYMMETRIC",
+            "SEQUENTIAL",
+            "ALTERNATING",
+            null
+          ]
+        }
+      }
+    },
+    "non_manual_features": {
+      "type": "object",
+      "required": [
+        "facial_expression",
+        "head_movement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "facial_expression": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "NEUTRAL",
+              "SMILE",
+              "FROWN",
+              "BROW_RAISE",
+              "BROW_FURROW",
+              "MOUTH_OPEN",
+              "MOUTH_TENSE",
+              "OTHER"
+            ]
+          }
+        },
+        "head_movement": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "NONE",
+            "NOD",
+            "SHAKE",
+            "TILT",
+            "TURN",
+            "OTHER",
+            null
+          ]
+        },
+        "mouth_movement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "body_posture": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "UPRIGHT",
+            "LEAN_FORWARD",
+            "LEAN_BACK",
+            "SHOULDER_RAISE",
+            "OTHER",
+            null
+          ]
+        },
+        "meaning_changing": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "temporal": {
+      "type": "object",
+      "required": [
+        "movement_type",
+        "phases"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "movement_type": {
+          "type": "string",
+          "enum": [
+            "dynamic",
+            "static"
+          ]
+        },
+        "contact_frame": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "phases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "phase",
+              "start_frame",
+              "end_frame"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "rest_start",
+                  "prep",
+                  "stroke",
+                  "hold",
+                  "recovery",
+                  "rest_end"
+                ]
+              },
+              "start_frame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_frame": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "community_verified",
+        "verification_status",
+        "eligible_for_training"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "community_verified": {
+          "type": "boolean"
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED-DICT",
+            "VERIFIED-DATASET",
+            "NEEDS_VALIDATION",
+            "UNVERIFIED"
+          ]
+        },
+        "eligible_for_training": {
+          "type": "boolean"
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "annotator_id": {
+      "type": "string"
+    },
+    "annotated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

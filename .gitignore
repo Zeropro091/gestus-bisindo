@@ -1,0 +1,33 @@
+# MediaPipe model (14 MB) — unduh, jangan di-commit
+models/*.task
+models/*.tflite
+
+# Data: video penutur tidak boleh masuk repo tanpa consent (Lampiran A)
+GESTUS_DATASET/videos/**
+GESTUS_DATASET/landmarks/**
+GESTUS_DATASET/annotations/**
+GESTUS_DATASET/models/**
+GESTUS_DATASET/splits/**
+!GESTUS_DATASET/videos/.gitkeep
+!GESTUS_DATASET/landmarks/.gitkeep
+!GESTUS_DATASET/annotations/.gitkeep
+!GESTUS_DATASET/models/.gitkeep
+!GESTUS_DATASET/splits/.gitkeep
+
+# Folder cek lokal (data sintetis / sampel uji)
+GESTUS_DATASET/_*/
+tests/__pycache__/
+parts/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

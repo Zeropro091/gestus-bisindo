@@ -1,0 +1,34 @@
+{
+  "extractor": "mediapipe.tasks.python.vision.HolisticLandmarker",
+  "api_note": "mp.solutions dihapus di mediapipe 1.4.0; Tasks API wajib",
+  "python": "3.11.15",
+  "mediapipe": "1.4.0",
+  "opencv": "5.1.0",
+  "numpy": "2.4.3",
+  "model_asset": "models/holistic_landmarker.task",
+  "model_variant": "holistic_landmarker float16 v1",
+  "running_mode": "VIDEO",
+  "timestamp_formula": "int(frame_index * 1000 / fps)",
+  "n_face": 478,
+  "n_pose": 33,
+  "n_hand": 21,
+  "total_landmarks": 553,
+  "iris_included": true,
+  "output_face_blendshapes": false,
+  "output_segmentation_mask": false,
+  "min_confidence": {
+    "face_detection": 0.5,
+    "face_landmarks": 0.5,
+    "pose_detection": 0.5,
+    "pose_landmarks": 0.5,
+    "hand_landmarks": 0.5
+  },
+  "missing_landmark_policy": "NaN, never 0; mask present (T,4)",
+  "feature_vector": {
+    "module": "gestus/features.py",
+    "dims_per_frame": 81,
+    "impute_max_gap_frames": 5,
+    "mask_required_at_inference": true
+  },
+  "recorded_at": "2026-12-13"
+}

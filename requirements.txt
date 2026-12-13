@@ -1,0 +1,5 @@
+numpy>=2.0
+jsonschema>=4.0
+mediapipe==1.4.0
+opencv-python-headless>=4.9
+scikit-learn>=1.4
