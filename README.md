@@ -119,8 +119,9 @@ Tiga hal yang bisa dibaca dari tabel ini:
    tempo menambah varians tanpa sinyal pada data ini. Jangan dipakai sampai ada
    bukti sebaliknya pada data asli.
 
-Waktu latih ≈ 1 detik per lipatan per 100 klip (CPU). 2.250 klip × 5 lipatan ×
-augmentasi ×2 ≈ 3–4 menit. Bukan penghalang.
+Waktu latih linear terhadap jumlah klip: 450 klip (augmentasi ×2, 5 lipatan LOSO
++ split acak + fit akhir) ≈ 17 detik di CPU laptop ini. 2.250 klip ≈ 1,5–2
+menit. Bukan penghalang; bottleneck-nya rekaman, bukan training.
 
 ### Tambah take atau tambah penutur?
 
