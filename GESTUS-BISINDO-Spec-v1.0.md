@@ -2658,3 +2658,43 @@ Reproduksi: `python tests/experiment_signer_gap.py`. Data sintetis: mengukur mek
 | Validasi komunitas | 0 dari 15 kelas |
 
 Spesifikasi ini siap dieksekusi; datasetnya belum.
+
+### E.8 Training massal: apa yang menolong, apa yang tidak
+
+Augmentasi fitur di `gestus/augment.py`: jitter (noise landmark), time-warp
+(tempo penutur), amplitudo (ekspresivitas), time-mask (tangan keluar frame),
+mirror kiri-kanan (penutur kidal). Diterapkan **hanya** pada lipatan latih.
+
+Dataset sintetis 450 klip (15 kelas × 5 penutur × 6 take), chance 0.067:
+
+| Konfigurasi | LOSO | gap vs split acak | waktu |
+|---|---|---|---|
+| tanpa augmentasi | 0.896 | 0.057 | 7.6 s |
+| augmentasi ×2 | **0.976** | **0.006** | 16.8 s |
+| augmentasi ×4 | 0.973 | 0.014 | 26.0 s |
+| augmentasi ×2 + statistik temporal | 0.936 | 0.042 | 15.0 s |
+
+Menaikkan jumlah klip menjadi 900:
+
+| Cara menambah | LOSO | waktu |
+|---|---|---|
+| 5 penutur × 12 take | 0.986 | 23.8 s |
+| 10 penutur × 6 take | 0.990 | 34.2 s |
+
+**Kedua cara berhenti di sekitar 0.99.** Generator sintetis ini sudah mencapai
+plafonnya, jadi ia **tidak bisa** menjawab "lebih baik tambah take atau tambah
+penutur". Eksperimen yang bisa menjawab itu adalah E.6, di mana bias penutur
+sengaja dibuat lebih besar dari sinyal kelas: di sana jumlah penutur menaikkan
+akurasi dari 0.511 ke 0.967, sedangkan jumlah take per penutur tidak diuji.
+
+Implikasi untuk protokol rekam: **jangan menambah take pada penutur yang sama
+sebagai cara utama menaikkan akurasi.** Tambah penutur. Take tambahan hanya
+menolong sampai variasi antar-take terkumpul (sekitar 6 per penutur); setelah
+itu ia mengulang kebiasaan orang yang sama.
+
+Catatan negatif yang harus dibawa ke data asli:
+
+- augmentasi ×4 lebih buruk dari ×2 — salinan sintetis mulai menenggelamkan data asli
+- statistik turunan temporal memperburuk (0.976 → 0.936) — varians tanpa sinyal
+- mirror **wajib** menukar semua pasangan (tangan, siku, kecepatan, flag); menukar
+  sebagian menghasilkan data mustahil yang tetap terlihat normal di loss

@@ -89,6 +89,68 @@ Kalibrasi naif (kurangi rata-rata 3 klip penutur baru, tanpa label) **memperburu
 
 Reproduksi: `python tests/experiment_signer_gap.py` (data sintetis — mengukur mekanisme, bukan besar efek di BISINDO asli).
 
+## Training massal
+
+Augmentasi ada di `gestus/augment.py` (jitter, time-warp, amplitudo, time-mask,
+mirror kiri-kanan). Augmentasi **hanya** diterapkan pada lipatan latih, tidak
+pernah pada lipatan uji.
+
+```bash
+python -m gestus.train --dest GESTUS_DATASET --augment 2
+```
+
+Hasil pada dataset sintetis 450 klip (15 kelas × 5 penutur × 6 take, chance 0.067):
+
+| Konfigurasi | LOSO | gap vs split acak | waktu |
+|---|---|---|---|
+| tanpa augmentasi | 0.896 | 0.057 | 7.6 s |
+| **augmentasi ×2** | **0.976** | **0.006** | 16.8 s |
+| augmentasi ×4 | 0.973 | 0.014 | 26.0 s |
+| augmentasi ×2 + `--temporal` | 0.936 | 0.042 | 15.0 s |
+
+Tiga hal yang bisa dibaca dari tabel ini:
+
+1. **Augmentasi menutup gap penutur.** 0.057 → 0.006. Bukan karena datanya
+   bertambah banyak, tapi karena variasi buatan memaksa model berhenti
+   bergantung pada kebiasaan satu orang.
+2. **×4 tidak lebih baik dari ×2.** 24 salinan per sampel mulai menenggelamkan
+   data asli dalam noise sintetis. Mulai dari ×2.
+3. **`--temporal` memperburuk** (0.976 → 0.936). Statistik turunan dari fitur
+   tempo menambah varians tanpa sinyal pada data ini. Jangan dipakai sampai ada
+   bukti sebaliknya pada data asli.
+
+Waktu latih ≈ 1 detik per lipatan per 100 klip (CPU). 2.250 klip × 5 lipatan ×
+augmentasi ×2 ≈ 3–4 menit. Bukan penghalang.
+
+### Tambah take atau tambah penutur?
+
+450 → 900 klip, dua cara berbeda:
+
+| Cara menambah | LOSO | waktu |
+|---|---|---|
+| 5 penutur × 12 take | 0.986 | 23.8 s |
+| 10 penutur × 6 take | 0.990 | 34.2 s |
+
+Keduanya berhenti di ~0.99 — generator sintetis ini sudah di plafon, jadi ia
+**tidak bisa** membedakan keduanya. Yang bisa membedakan adalah eksperimen di
+bagian sebelumnya, di mana bias penutur dibuat lebih kuat dari sinyal kelas:
+di sana jumlah penutur menaikkan akurasi 0.511 → 0.967.
+
+Kesimpulan praktisnya: **tambah penutur, bukan tambah take.** Take ke-7 sampai
+ke-12 dari orang yang sama mengulang kebiasaan orang itu. Lima orang berbeda
+memberi model sesuatu yang tidak bisa diberikan 30 take dari satu orang.
+
+### Kapan pindah ke GRU
+
+| Kondisi | Model |
+|---|---|
+| < 1.000 klip | pooling + MLP `(256,128)` — yang dipakai sekarang |
+| 1.000–3.000 klip | GRU 2×64 atas sekuens 30 frame |
+| > 3.000 klip, banyak penutur | Transformer encoder (eksperimen) |
+
+Pindah **setelah** augmentasi berhenti menolong. Kalau augmentasi masih
+menaikkan akurasi, masalahnya data, bukan arsitektur.
+
 ## Batas yang tidak boleh dilanggar
 
 - `HALO`/`TIDAK` di atas = demo 2 kelas, 1 penutur. **Bukan** pengenalan 15 kata.

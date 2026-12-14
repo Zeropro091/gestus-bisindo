@@ -17,6 +17,7 @@ jobs:
       # e2e sengaja tidak butuh mediapipe: ia menguji fitur, schema, gate, split.
       - run: pip install numpy jsonschema scikit-learn
       - run: python tests/test_e2e.py
+      - run: python tests/test_augment.py
 
   experiment:
     runs-on: ubuntu-latest
